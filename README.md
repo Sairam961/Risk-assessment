@@ -63,14 +63,14 @@ Record the following information:
 
 | Parameter | Observation |
 | :--- | :--- |
-| Event Time | __________ |
-| User Name | __________ |
+| Event Time | October 31, 2026, 10:07:24 (UTC+05:30) |
+| User Name | `d4f87468-c001-70ad-513d-cb3e4d110bf0` |
 | Event Name | `CreateBucket` |
 | Event Source | `s3.amazonaws.com` |
-| AWS Region | __________ |
-| Read-only | __________ |
-| Error Code | __________ |
-| Activity | S3 bucket creation |
+| AWS Region | `ap-southeast-2` |
+| Read-only | `false` |
+| Error Code | None (`-`) |
+| Activity | S3 bucket creation (`sairam-cloud-storage-001`) |
 
 **Meaning of Important Fields**
 
@@ -109,13 +109,13 @@ Record:
 
 | Parameter | Observation |
 | :--- | :--- |
-| Event Time | __________ |
-| User Name | __________ |
+| Event Time | October 31, 2026, 09:57:22 (UTC+05:30) |
+| User Name | None (`-`) *(Invoked by `ec2.amazonaws.com`)* |
 | Event Name | `AutomatedDefaultVpcCreation` |
 | Event Source | `ec2.amazonaws.com` |
-| AWS Region | __________ |
-| Read-only | __________ |
-| Error Code | __________ |
+| AWS Region | `ap-southeast-2` |
+| Read-only | `false` |
+| Error Code | None (`-`) |
 | Activity | Automated default VPC creation |
 
 <img width="1280" height="666" alt="image" src="https://github.com/user-attachments/assets/011a6588-1b31-4e3f-95f7-9484890e556e" />
@@ -131,13 +131,13 @@ Compare the two CloudTrail events.
 
 | Parameter | Event 1 | Event 2 |
 | :--- | :--- | :--- |
-| Event Time | __________ | __________ |
-| User Name | __________ | __________ |
+| Event Time | October 31, 2026, 10:07:24 (UTC+05:30) | October 31, 2026, 09:57:22 (UTC+05:30) |
+| User Name | `d4f87468-c001-70ad-513d-cb3e4d110bf0` | None (`-`) *(AWS Service: `ec2.amazonaws.com`)* |
 | Event Name | `CreateBucket` | `AutomatedDefaultVpcCreation` |
 | Event Source | `s3.amazonaws.com` | `ec2.amazonaws.com` |
-| AWS Region | __________ | __________ |
-| Read-only | __________ | __________ |
-| Error Code | __________ | __________ |
+| AWS Region | `ap-southeast-2` | `ap-southeast-2` |
+| Read-only | `false` | `false` |
+| Error Code | None (`-`) | None (`-`) |
 | Activity | S3 bucket creation | Automated VPC creation |
 
 ---
@@ -153,6 +153,20 @@ For each event, identify:
 * **WHERE?** In which AWS Region did the activity occur?
 * **RESULT?** Was the operation successful or did it generate an error?
 
+
+**Event 1: `CreateBucket`**
+* **WHO?** Federated/SSO user ID `d4f87468-c001-70ad-513d-cb3e4d110bf0` assuming the `AccountFullAccessRole` IAM role.
+* **WHAT?** Created an Amazon S3 bucket named `sairam-cloud-storage-001` (`CreateBucket` write operation, `readOnly: false`).
+* **WHEN?** October 31, 2026, at 10:07:24 (UTC+05:30) / `2026-10-31T04:37:24Z`.
+* **WHERE?** Asia Pacific (Sydney) — `ap-southeast-2`.
+* **RESULT?** Successful (No error code; HTTP status `200`).
+
+**Event 2: `AutomatedDefaultVpcCreation`**
+* **WHO?** Automated AWS service event invoked directly by Amazon EC2 (`ec2.amazonaws.com`) on behalf of AWS account `251869518919` (no human username).
+* **WHAT?** Automatically created a default Virtual Private Cloud (`vpc-0cc3b06098686dd67`) (`AutomatedDefaultVpcCreation` write operation, `readOnly: false`).
+* **WHEN?** October 31, 2026, at 09:57:22 (UTC+05:30) / `2026-10-31T04:27:22Z`.
+* **WHERE?** Asia Pacific (Sydney) — `ap-southeast-2`.
+* **RESULT?** Successful (No error code).
 ---
 
 #### Step 9: Prepare the Final Audit Table
@@ -160,9 +174,8 @@ Students should prepare a final table similar to the following:
 
 | Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| __________ | __________ | `CreateBucket` | Amazon S3 | __________ | __________ | __________ | S3 bucket creation |
-| __________ | __________ | `AutomatedDefaultVpcCreation` | Amazon EC2 | __________ | __________ | __________ | Automated VPC creation |
-
+| October 31, 2026, 10:07:24 (UTC+05:30) | `d4f87468-c001-70ad-513d-cb3e4d110bf0` | `CreateBucket` | Amazon S3 | `ap-southeast-2` | `false` | Success | S3 bucket creation |
+| October 31, 2026, 09:57:22 (UTC+05:30) | `ec2.amazonaws.com` (AWS Service) | `AutomatedDefaultVpcCreation` | Amazon EC2 | `ap-southeast-2` | `false` | Success | Automated VPC creation |
 ---
 
 ### PART F — SCREENSHOTS TO SUBMIT
