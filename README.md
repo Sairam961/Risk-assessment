@@ -24,7 +24,7 @@ To audit and monitor cloud activity in AWS using AWS CloudTrail by viewing and a
 3. In the AWS search bar, type **CloudTrail**.
 4. Select **AWS CloudTrail**.
 
-**Screenshot 1:** AWS CloudTrail dashboard.
+<img width="1280" height="670" alt="image" src="https://github.com/user-attachments/assets/2d1c7ee2-37c2-4d68-a9ef-59ec54c7bc78" />
 
 ---
 
@@ -41,7 +41,7 @@ The Event History page may display information such as:
 * Resource type
 * Resource name
 
-**Screenshot 2:** CloudTrail Event History.
+<img width="1280" height="662" alt="image" src="https://github.com/user-attachments/assets/1722a9dc-cb9d-4b41-8356-ecea5e255524" />
 
 ---
 
@@ -84,7 +84,11 @@ Record the following information:
 | Read-only | Indicates whether the event was only a read operation or involved a change |
 | Error Code | Indicates whether an error occurred |
 
-**Screenshot 3:** CreateBucket event details.
+<img width="1280" height="668" alt="image" src="https://github.com/user-attachments/assets/3e17df2d-f833-4ef4-bcf3-254f5779d7da" />
+
+<img width="1280" height="671" alt="image" src="https://github.com/user-attachments/assets/6255fa2a-d2ad-4cb1-b41c-15332ad54bb3" />
+
+<img width="1280" height="386" alt="image" src="https://github.com/user-attachments/assets/8e39f3c0-d2aa-48ef-a454-32afe3abea00" />
 
 ---
 
@@ -114,7 +118,9 @@ Record:
 | Error Code | __________ |
 | Activity | Automated default VPC creation |
 
-**Screenshot 4:** Second CloudTrail event details.
+<img width="1280" height="666" alt="image" src="https://github.com/user-attachments/assets/011a6588-1b31-4e3f-95f7-9484890e556e" />
+
+<img width="1280" height="548" alt="image" src="https://github.com/user-attachments/assets/1f4b99ce-5231-4334-a21f-9f5997359b8d" />
 
 ---
 
